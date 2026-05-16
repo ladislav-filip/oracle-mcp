@@ -1,0 +1,12 @@
+# Secrets / local config
+.env
+
+# Runtime data
+data/
+
+# Docker build export (oradata, logs)
+docker/.build/
+
+# OS
+Thumbs.db
+.DS_Store

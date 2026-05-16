@@ -1,0 +1,12 @@
+# Oracle XE s eshopem z předpřipravené image (bez volume a bez startup skriptů).
+# Nejdřív sestavte image: .\docker\build-image.ps1  nebo  ./docker/build-image.sh
+services:
+  oracle-xe:
+    image: ${ORACLE_IMAGE:-pilifs/oracle-xe-mcp:21.3.0}
+    container_name: oracle-xe
+    ports:
+      - "${ORACLE_PORT:-1521}:1521"
+      - "${ORACLE_EM_PORT:-5500}:5500"
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:-OracleDev1}
+    shm_size: 1g

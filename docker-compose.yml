@@ -1,0 +1,19 @@
+services:
+  oracle-xe:
+    image: container-registry.oracle.com/database/express:21.3.0-xe
+    container_name: oracle-xe
+    ports:
+      - "${ORACLE_PORT:-1521}:1521"
+      - "${ORACLE_EM_PORT:-5500}:5500"
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?set ORACLE_PWD in .env}
+      ESHOP_READER_PWD: ${ESHOP_READER_PWD:?set ESHOP_READER_PWD in .env}
+      ESHOP_ADMIN_PWD: ${ESHOP_ADMIN_PWD:?set ESHOP_ADMIN_PWD in .env}
+      ESHOP_SCHEMA_PWD: ${ESHOP_SCHEMA_PWD:?set ESHOP_SCHEMA_PWD in .env}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./docker/startup:/opt/oracle/scripts/startup:ro
+    shm_size: 1g
+
+volumes:
+  oracle-data:
