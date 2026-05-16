@@ -18,6 +18,8 @@ Na rozdíl od čistého Oracle XE image **není potřeba** první start s init s
 
 - Docker s **min. ~4 GB RAM** pro kontejner
 - `shm-size` alespoň **1g** (viz příklady níže)
+- Pro SQLcl MCP server: [Oracle SQLcl 25.2.2 Downloads](https://www.oracle.com/sqlcl/download/sqlcl-downloads-25.2.2.html)
+  nebo přímý ZIP [sqlcl-latest.zip](https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-latest.zip)
 
 ## Rychlý start – `docker run`
 
@@ -118,6 +120,14 @@ Hesla aplikačních účtů (`eshop_reader`, `eshop_admin`, `eshop`) jsou v imag
 | Oracle EM Express | https://localhost:5500/em/ |
 
 V SQL klientech používejte schéma velkými písmeny: `SELECT * FROM ESHOP.PRODUCTS;`
+
+## SQLcl MCP server
+
+Pro lokální MCP server nad touto databází použijte Oracle SQLcl `25.2.0+`.
+Windows postup je v [`SQLCL-MCP-WINDOWS.md`](SQLCL-MCP-WINDOWS.md).
+
+- Oficiální download: [Oracle SQLcl 25.2.2 Downloads](https://www.oracle.com/sqlcl/download/sqlcl-downloads-25.2.2.html)
+- Přímý ZIP: [sqlcl-latest.zip](https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-latest.zip)
 
 ## Tagy
 
